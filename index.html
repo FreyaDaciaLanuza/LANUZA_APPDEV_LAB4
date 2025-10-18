@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="style.css">
+        <title>Library IS</title>
+    </head>
+
+    <body>
+        <!--========== Heading ==========-->
+        <h2>LIBRARY BOOKS & BORROWERS' INFORMATION SYSTEM</h2>
+
+        <!--========== Form Container ==========-->
+        <div id="formContainer">
+
+            <!--========== Add Book Form ==========-->
+            <form id="BookForm" class="mode-form">
+                <h3 id="header">ADD A BOOK</h3>
+                <!-- Toggle Between Book & Borrow -->
+                <div id="toggleWrapper">
+                    <button id="toggleModeBttn" data-mode="book">Switch to Borrow Mode</button>
+                </div>
+                <div id="inputs">
+                    <div id="textInputs">
+                        <div id="textGroup">
+                            <label for="bookTitle">Book Title:</label>
+                            <input type="text" id="bookTitle" placeholder="Enter Title of Book" required>
+                        </div>
+                        <div id="textGroup">
+                            <label for="bookAuthor">Book Author:</label>
+                            <input type="text" id="bookAuthor" placeholder="Enter Author of the Book" required>
+                        </div>
+                        <div id="dateGroup">
+                            <label for="publishDate">Date Published:</label>
+                            <input type="date" id="publishDate" required>
+                        </div>
+                    </div>
+                </div>
+                <div id="submitBook">
+                    <button type="submit">Add Book</button>
+                </div>
+            </form>
+
+            <!--========== Borrow Form ==========-->
+            <form id="BorrowForm" class="mode-form hidden">
+                <h3 id="header">BORROW BOOKS</h3>
+                <!-- Toggle Between Book & Borrow -->
+                <div id="toggleWrapper">
+                    <button id="toggleModeBttn" data-mode="book">Switch to Add Book Mode</button>
+                </div>
+                <div id="inputs">
+                    <div id="borrowInputs">
+                        <div id="textInputs">
+                            <div id="textGroup">
+                                <label for="borrowerName">Borrower Name:</label>
+                                <input type="text" id="borrowerName" placeholder="Enter Name of Borrower" required>
+                            </div>
+                        </div>
+                        <div id="dateInputs">
+                            <div id="dateGroup">
+                                <label for="borrowDate">Date Borrowed:</label>
+                                <input type="date" id="borrowDate" required>
+                            </div>
+                            <div id="dateGroup">
+                                <label for="dueDate">Due Date:</label>
+                                <input type="date" id="dueDate" required>
+                            </div>
+                        </div>
+                        <div id="bookSelector">
+                            <label for="availableBooks">Select up to 5 books to borrow:</label>
+                            <input type="text" id="bookSearch" placeholder="Search available books...">
+                            <div id="bookSearchResults" class="search-suggestions hidden"></div>
+                        </div>
+                        <div id="selectedBooksList"></div>
+                    </div>
+                </div>
+                <div id="submitBorrow">
+                    <button type="submit">Record Borrow</button>
+                </div>
+            </form>
+        </div>
+
+        <!--========== Search / Filter / Sort Actions ==========-->
+        <div id="actionContainer">
+            <h3 id="header">SEARCH/FILTER/SORT</h3>
+            <div id="searchFilterSort">
+
+                <!-- Search Section -->
+                <div id="searchWrapper">
+                    <label for="search">Search:</label>
+                    <input type="text" id="search" placeholder="Search Book, Author, or Borrower">
+                    <button id="searchBttn">Search</button>
+                </div>
+
+            </div>
+
+            <div id="filterSortWrapper">
+                <!-- Filter Section -->
+                <div id="filter">
+                    <label for="filterOptions">Filter by:</label>
+                    <select id="filterOptions">
+                        <option value="nullOption">Select from Dropdown</option>
+                        <option value="publishDateOptions">Date Published</option>
+                        <option value="dueDateOptions">Due Date</option>
+                        <option value="borrowerNameOptions">Borrower Name</option>
+                    </select>
+                    <select id="nullOption">
+                        <option value="all">Select filter first</option>
+                    </select>
+                    <select id="publishDateOptions" class="hidden">
+                        <option value="all">All</option>
+                        <option value="within50Years">Within 50 Years Ago</option>
+                        <option value="50-100Years">50-100 Years Ago</option>
+                        <option value="100-150Years">100-150 Years Ago</option>
+                        <option value="150-200Years">150-200 Years Ago</option>
+                        <option value="200+Years">200+ Years Ago</option>
+                    </select>
+                    <select id="dueDateOptions" class="hidden">
+                        <option value="all">All</option>
+                        <option value="withinWeek">Within a Week</option>
+                        <option value="withinMonth">Within a Month</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                    <select id="borrowerNameOptions" class="hidden">
+                        <option value="all">All</option>
+                        <option value="A-F">A-F</option>
+                        <option value="G-L">G-L</option>
+                        <option value="M-R">M-R</option>
+                        <option value="S-Z">S-Z</option>
+                    </select>
+                    <button id="filterBttn">Filter</button>
+                </div>
+
+                <!-- Sort Section -->
+                <div id="sort">
+                    <label for="sortOptions">Sort by:</label>
+                    <select id="sortOptions">
+                        <option value="nullOption">Select from Dropdown</option>
+                        <option value="bookTitle">Book Title</option>
+                        <option value="borrowDate">Borrow Date</option>
+                    </select>
+                    <button id="sortBttn">Sort</button>
+                        <!-- Asc/Desc toggle -->
+                        <button id="sortDirToggle" data-desc="false" aria-pressed="false" title="Toggle sort direction">▲</button>
+                </div>
+
+                <!-- Reset Section -->
+                <div id="reset">
+                    <button id="resetBttn">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!--========== Records Table / List Container ==========-->
+        <div id="list"></div>
+
+        <!--========== Delete and Edit Record Button ==========-->
+        <div id="deleteAndEdit">
+
+            <div id="deleteButtonContainer">
+                <button id="deleteModeBtn" class="delete-mode-btn">
+                    <span class="delete-icon">🗑️</span> Delete Records
+                </button>
+                <div id="deleteActions" class="hidden">
+                    <span id="selectedCount">0 selected</span>
+                    <button id="confirmDeleteBtn" class="confirm-delete-btn">Delete Selected</button>
+                    <button id="cancelDeleteBtn" class="cancel-delete-btn">Cancel</button>
+                </div>
+            </div>
+
+            <div id="editButtonContainer">
+                <button id="editModeBtn" class="edit-mode-btn">
+                    <span class="edit-icon">✏️</span> Edit Records
+                </button>
+            </div>
+            <div id="editActions" class="hidden">
+                <button id="cancelEditModeBtn" class="cancel-edit-btn">Cancel</button>
+            </div>
+
+        </div>
+
+        <!--========== Summary Section ==========-->
+        <div id="summary"></div>
+
+        <script src="app.js"></script>
+    </body>
+    
+</html>
